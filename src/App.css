@@ -1,0 +1,91 @@
+/* #root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+} */
+
+.Detaisofproduct-details{
+  width: 100vw;
+  height: 80vh;
+}
+
+.Detaisofproduct-small-img img{
+  width: 10vw;
+  height: 20vh;
+  margin: 10px;
+  border-radius: 5px;
+}
+.Detaisofproduct-display-img img{
+  width: 40vw;
+  height: 75vh;
+  margin: 10px;
+  border-radius: 5px;
+}
+
+.Detaisofproduct-similar-products{
+  font-family: Integral CF;
+font-weight: 700;
+font-style: Bold;
+font-size: 48px;
+line-height: 100%;
+letter-spacing: 0%;
+text-align: center;
+vertical-align: middle;
+
+}
+
+.Detaisofproductreview{
+  width: 100vw;
+  
+}
+.Detaisofproduct-similar-products{
+  width: 100vw;
+}
+.Detaisofproduct-details-options h1{
+font-family: 'Integral CF', sans-serif;
+font-weight: 700;
+font-style: Bold;
+font-size: 40px;
+}
+.off{
+  background-color: rgb(241, 197, 197);
+  color: rgb(233, 29, 29);
+  border-radius: 20%;
+}
