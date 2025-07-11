@@ -5,18 +5,21 @@ import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import { Rating } from '@mui/material';
+import useResponsive from '../component/Meadiaquiry';
 
-function Detailsalsolikecards({name,image,rating,price,originalprice,discount}) {
+function Detailsalsolikecards({name, image, rating, price, originalprice, discount}) {
+  const { isMobile } = useResponsive();
+
   return (
-    <Card sx={{ maxWidth:300, margin: 1 }}>
+    <Card sx={{ maxWidth: isMobile ? 250 : 300, margin: isMobile ? 0.5 : 1 }}>
       <CardMedia
         component="img"
-        alt="green iguana"
-        height="250"
+        alt="product image"
+        height={isMobile ? "200" : "250"}
         image={image}
       />
       <CardContent sx={{ textAlign: 'start' }}>
-        <Typography gutterBottom variant="h5" component="div">
+        <Typography gutterBottom variant={isMobile ? "h6" : "h5"} component="div">
           {name}
         </Typography>
         <div className="d-flex flex-row align-items-baseline">
@@ -28,7 +31,7 @@ function Detailsalsolikecards({name,image,rating,price,originalprice,discount}) 
         <div className="d-flex flex-row align-items-baseline">
           <h2 className="me-2">${price}</h2>
           <Typography
-            variant="h5"
+            variant="h6"
             sx={{
               color: 'grey.500',
               textDecoration: 'line-through',

@@ -42,7 +42,7 @@
 } */
 
 .Detaisofproduct-details{
-  width: 100vw;
+  width:  90vw;
   height: 80vh;
 }
 
@@ -72,11 +72,11 @@ vertical-align: middle;
 }
 
 .Detaisofproductreview{
-  width: 100vw;
+  width: 97vw;
   
 }
 .Detaisofproduct-similar-products{
-  width: 100vw;
+  width: 97vw;
 }
 .Detaisofproduct-details-options h1{
 font-family: 'Integral CF', sans-serif;

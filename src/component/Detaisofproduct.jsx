@@ -18,12 +18,14 @@ function Detaisofproduct() {
 
 
     const [quantity, setQuantity] = useState(1);
+    // console.log(quantity);
+    
 
     const handleIncrement = () => setQuantity((prev) => prev + 1);
     const handleDecrement = () => setQuantity((prev) => Math.max(1, prev - 1));
 
     const [size, setSize] = useState('');
-    console.log(size);
+    // console.log(size);
 
 
     const handleSizeChange = (event, newSize) => {
@@ -127,6 +129,7 @@ function Detaisofproduct() {
                         </div>
                     </div>
                     <hr />
+                    <br/>
                     <div className='d-flex flex-row'>
                         <div className='me-3'>
                             <Box
