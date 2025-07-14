@@ -10,10 +10,15 @@ import img33 from '../assets/Frame 33.png'
 import img34 from '../assets/Frame 34.png'
 import img38 from '../assets/Frame 38.png'
 import img35 from '../assets/Frame 35.png'
+import { useLocation } from 'react-router-dom';
 
 
 
 function Detaisofproduct() {
+    const location = useLocation();
+  const product = location.state?.product;
+
+  
 
 
 
@@ -27,6 +32,8 @@ function Detaisofproduct() {
     const [size, setSize] = useState('');
     // console.log(size);
 
+    if (!product) return <p>No product selected</p>;
+
 
     const handleSizeChange = (event, newSize) => {
         if (newSize !== null) {
@@ -39,23 +46,23 @@ function Detaisofproduct() {
             {/* description */}
             <div className='d-flex flex-row ms-2 mt-3 Detaisofproduct-details'>
                 <div className='d-flex flex-column Detaisofproduct-small-img'>
-                    <img src='https://www.jiomart.com/images/product/original/rvnmxraqrp/royar-traders-shirt-shirts-shirt-for-men-men-shirt-kids-shirt-formal-shirt-cotton-shirt-slim-fit-shirt-half-sleeve-shirt-solid-color-shirt-office-wear-shirt-summer-shirt-party-wear-shirt-stylish-shirt-green-l-product-images-rvnmxraqrp-0-202409031928.jpg?im=Resize=(500,630)' />
+                    <img src={product.image} alt={product.name}/>
                     <img src='https://poshgarments.com/wp-content/uploads/2021/09/Mens-Shirt-MWS0001.jpg' />
                     <img src='https://www.jiomart.com/images/product/original/rvgfb0b5qw/royar-traders-shirt-shirts-shirt-for-men-men-shirt-kids-shirt-formal-shirt-cotton-shirt-slim-fit-shirt-half-sleeve-shirt-solid-color-shirt-office-wear-shirt-summer-shirt-party-wear-shirt-stylish-shirt-maroon-l-product-images-rvgfb0b5qw-0-202409031927.jpg?im=Resize=(500,630)' />
                 </div>
 
                 <div className='Detaisofproduct-display-img'>
-                    <img src='https://poshgarments.com/wp-content/uploads/2021/09/Mens-Shirt-MWS0001.jpg' />
+                    <img src={product.image} alt={product.name}/>
                 </div>
 
                 <div className='d-flex flex-column ms-3 Detaisofproduct-details-options'>
-                    <h1>One Life Graphic T-shirt</h1>
+                    <h1>{product.name}</h1>
                     <div className='d-flex flex-row '>
-                        <Rating value={4.5} precision={0.5} readOnly sx={{ color: '#FFD700' }} />
-                        <p className='ms-2'>4.5/5</p>
+                        <Rating value={product.rating} precision={0.5} readOnly sx={{ color: '#FFD700' }} />
+                        <p className='ms-2'>{product.rating}/5</p>
                     </div>
                     <div className='d-flex flex-row align-items-baseline'>
-                        <h2 className='me-2'>$450</h2>
+                        <h2 className='me-2'>${product.price}</h2>
                         <Typography
                             variant="h5"
                             sx={{
@@ -64,12 +71,12 @@ function Detaisofproduct() {
                                 fontWeight: 500
                             }}
                         >
-                            $300
+                            ${product.oldPrice}
                         </Typography>
                         <p className='p-1 ms-2 off'>-40%</p>
 
                     </div>
-                    <p>This graphic t-shirt which is perfect for any occasion. Crafted from a soft and breathable fabric, it offers superior comfort and style.</p>
+                    <p>{product.description}</p>
                     <hr />
                     <p>Select colors</p>
                     <div className='d-flex flex-row'>
