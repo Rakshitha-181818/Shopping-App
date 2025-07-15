@@ -7,15 +7,15 @@ import {
   Box,
   Rating,
 } from "@mui/material";
- 
-const ProductCard = ({ product, imageFit = "cover",onClick }) => {
+
+const ProductCard = ({ product, imageFit = "cover", onClick }) => {
   const discountPercentage = product.oldPrice
     ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
     : null;
-    
- 
+
   return (
     <Card
+      onClick={onClick}
       sx={{
         width: "100%",
         maxWidth: { xs: 300, sm: 320, md: 345 },
@@ -31,8 +31,7 @@ const ProductCard = ({ product, imageFit = "cover",onClick }) => {
         position: "relative",
         mx: "auto",
       }}
-      onClick={() => onClick(product)} 
-  
+      // onClick={() => onClick(product)}
     >
       <Box
         sx={{
@@ -62,7 +61,7 @@ const ProductCard = ({ product, imageFit = "cover",onClick }) => {
           }}
         />
       </Box>
- 
+
       <CardContent
         sx={{ flexGrow: 1, p: { xs: 2, sm: 2.5 }, textAlign: "left" }}
       >
@@ -79,7 +78,7 @@ const ProductCard = ({ product, imageFit = "cover",onClick }) => {
         >
           {product.name}
         </Typography>
- 
+
         <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
           <Rating
             name="read-only"
@@ -96,7 +95,7 @@ const ProductCard = ({ product, imageFit = "cover",onClick }) => {
             {product.rating}/5
           </Typography>
         </Box>
- 
+
         <Box
           sx={{
             display: "flex",
@@ -115,7 +114,7 @@ const ProductCard = ({ product, imageFit = "cover",onClick }) => {
           >
             ${product.price.toFixed(2)}
           </Typography>
- 
+
           {product.oldPrice && (
             <>
               <Typography
@@ -128,7 +127,7 @@ const ProductCard = ({ product, imageFit = "cover",onClick }) => {
               >
                 ${product.oldPrice.toFixed(2)}
               </Typography>
- 
+
               <Box
                 sx={{
                   bgcolor: "#FF3333",
@@ -149,5 +148,5 @@ const ProductCard = ({ product, imageFit = "cover",onClick }) => {
     </Card>
   );
 };
- 
+
 export default ProductCard;

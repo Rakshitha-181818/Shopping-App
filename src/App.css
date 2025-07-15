@@ -41,9 +41,13 @@
   color: #888;
 } */
 
+.margin{
+  margin-top: 8rem;
+}
 .Detaisofproduct-details{
   width:  90vw;
   height: 80vh;
+  
 }
 
 .Detaisofproduct-small-img img{
@@ -96,7 +100,7 @@ font-size: 40px;
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #f5f6f8;
+  /* background-color: #f5f6f8; */
   margin: 0;
   padding: 0;
 }

@@ -3,21 +3,21 @@ import jeansImage from "../assets/frame33.png";
 import checkedShirtImage from "../assets/frame34.png";
 import stripedTeeImage from "../assets/frame38.png";
 import VerticalShirt from "../assets/Vertical.png";
- 
+
 import GraphicTee from "../assets/Graphic.png";
 import Shorts from "../assets/Shorts.png";
 import Skinnyjeans from "../assets/Skinnyjeans.png";
- 
+
 // import fadedJeans from "../assets/fadedJeans.png";
 import relaxedTshirt from "../assets/tshirt.png";
 import casualShirt from "../assets/casualShirt.png";
 import everydayJeans from "../assets/everydayJeans.png";
- 
+
 import stripedTee from "../assets/stripedTee.png";
 import casualShorts from "../assets/casualShorts.png";
 import graphicTee from "../assets/graphicTee.png";
 import verticalShirt from "../assets/verticalShirt.png";
- 
+
 export const mockproducts = [
   {
     id: "n1",
@@ -31,7 +31,8 @@ export const mockproducts = [
     dressStyle: "Casual",
     color: "Blue",
     size: ["Medium"],
-    description:'its good'
+    description:
+      "Elevate your casual style with this trendy T-shirt featuring bold tape detailing on the sleeves—perfect for a sharp, street-ready look.",
   },
   {
     id: "n2",
@@ -45,6 +46,8 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "Black",
     size: ["Small"],
+    description:
+      "Cut for a sleek silhouette, these skinny fit jeans hug you in all the right places—stretchable, stylish, and built for all-day comfort.",
   },
   {
     id: "n3",
@@ -58,6 +61,8 @@ export const mockproducts = [
     dressStyle: "Gym",
     color: "Purple",
     size: ["Large"],
+    description:
+      "Classic checks meet modern comfort—this versatile shirt adds effortless style to both casual and semi-formal looks.",
   },
   {
     id: "n4",
@@ -71,6 +76,8 @@ export const mockproducts = [
     dressStyle: "Casual",
     color: "Red",
     size: ["X-Large"],
+    description:
+      "Add a sporty edge to your look with this stylish T-shirt featuring bold sleeve stripes—perfect for everyday cool and comfort.",
   },
   {
     id: "n5",
@@ -84,6 +91,8 @@ export const mockproducts = [
     dressStyle: "Casual",
     color: "White",
     size: ["Medium"],
+    description:
+      "Stand out with this tape-detailed T-shirt—sleek, modern, and made to turn heads with minimal effort.",
   },
   {
     id: "n6",
@@ -97,6 +106,8 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "Green",
     size: ["Small"],
+    description:
+      "Stand out with this tape-detailed T-shirt—sleek, modern, and made to turn heads with minimal effort.",
   },
   {
     id: "n7",
@@ -110,6 +121,8 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "Orange",
     size: ["Large"],
+    description:
+      "Designed for a sharp, modern look—these skinny fit jeans offer a snug fit with stretch for all-day ease and style.",
   },
   {
     id: "n8",
@@ -123,6 +136,8 @@ export const mockproducts = [
     dressStyle: "Formal",
     color: "Pink",
     size: ["X-Large"],
+    description:
+      "Sporty meets stylish—this T-shirt with bold sleeve stripes adds a fresh twist to your everyday wardrobe.",
   },
   {
     id: "ts1",
@@ -136,6 +151,8 @@ export const mockproducts = [
     dressStyle: "Formal",
     color: "Black",
     size: ["Small"],
+    description:
+      "Clean, crisp, and elongating—this vertical striped shirt brings a sharp, modern look to any casual or semi-formal outfit.",
   },
   {
     id: "ts2",
@@ -149,6 +166,8 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "Blue",
     size: ["Large"],
+    description:
+      "Make a bold statement with this Courage graphic tee—comfortable, confident, and perfect for fearless everyday style.",
   },
   {
     id: "ts3",
@@ -162,6 +181,8 @@ export const mockproducts = [
     dressStyle: "Gym",
     color: "Green",
     size: ["Medium"],
+    description:
+      "Stay cool and relaxed in these loose fit Bermuda shorts—designed for laid-back comfort with effortless style.",
   },
   {
     id: "ts4",
@@ -175,6 +196,8 @@ export const mockproducts = [
     dressStyle: "Casual",
     color: "Red",
     size: ["X-Large"],
+    description:
+      "Amp up your style with these faded skinny jeans—sleek, stretchable, and washed for that perfect worn-in look.",
   },
   {
     id: "ts5",
@@ -188,6 +211,8 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "Orange",
     size: ["Medium"],
+    description:
+      "Elevate your look with this vertical striped shirt—flattering, versatile, and perfect for both casual and smart occasions.",
   },
   {
     id: "ts6",
@@ -201,6 +226,8 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "White",
     size: ["Large"],
+    description:
+      "Show your fearless side with this bold Courage graphic tee—crafted for comfort, styled to inspire.",
   },
   {
     id: "ts7",
@@ -214,6 +241,8 @@ export const mockproducts = [
     dressStyle: "Gym",
     color: "Yellow",
     size: ["X-Large"],
+    description:
+      "Breathe easy in these loose fit Bermuda shorts—lightweight, airy, and perfect for relaxed summer days.",
   },
   {
     id: "ts8",
@@ -227,6 +256,8 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "Orange",
     size: ["Small"],
+    description:
+      "Edgy and effortless—these faded skinny jeans offer a sleek fit with a lived-in look, perfect for everyday cool.",
   },
   {
     id: "x1",
@@ -240,6 +271,8 @@ export const mockproducts = [
     dressStyle: "Casual",
     color: "SkyBlue",
     size: ["Large"],
+    description:
+      "Stay effortlessly cool in this relaxed blue tee—soft, breathable, and made for laid-back comfort",
   },
   {
     id: "x2",
@@ -253,6 +286,8 @@ export const mockproducts = [
     dressStyle: "Gym",
     color: "Yellow",
     size: ["Medium"],
+    description:
+      "Made from soft, breathable cotton—these comfy shorts are your go-to for relaxed, all-day wear.",
   },
   {
     id: "x3",
@@ -266,6 +301,8 @@ export const mockproducts = [
     dressStyle: "Formal",
     color: "Red",
     size: ["X-Large"],
+    description:
+      "Stand tall in style with this vertical pattern shirt—sleek, slimming, and perfect for smart-casual looks.",
   },
   {
     id: "x4",
@@ -279,6 +316,8 @@ export const mockproducts = [
     dressStyle: "Casual",
     color: "Purple",
     size: ["Small"],
+    description:
+      "Experience all-day comfort with this soft graphic tee—eye-catching design meets a smooth, breathable feel.",
   },
   {
     id: "x5",
@@ -292,6 +331,8 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "Black",
     size: ["Medium"],
+    description:
+      "Clean lines and cool vibes—this modern striped tee adds effortless style to your everyday look.",
   },
   {
     id: "x6",
@@ -305,6 +346,8 @@ export const mockproducts = [
     dressStyle: "Formal",
     color: "White",
     size: ["X-Large"],
+    description:
+      "Tailored for a sharp look, this formal cotton shirt blends crisp style with all-day breathable comfort.",
   },
   {
     id: "x7",
@@ -318,6 +361,8 @@ export const mockproducts = [
     dressStyle: "Casual",
     color: "Blue",
     size: ["Large"],
+    description:
+      "Versatile and comfortable, these everyday slim jeans offer a clean fit that moves with you from day to night.",
   },
   {
     id: "e1",
@@ -331,6 +376,8 @@ export const mockproducts = [
     dressStyle: "Casual",
     color: "White",
     size: ["XX-small"],
+    description:
+      "Timeless and essential—this basic white tee is soft, breathable, and pairs effortlessly with anything.",
   },
   {
     id: "e2",
@@ -344,6 +391,8 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "Black",
     size: ["X-small"],
+    description:
+      "Turn heads in this sleek black party blazer—sharp tailoring meets bold style for standout evenings",
   },
   {
     id: "e3",
@@ -357,6 +406,8 @@ export const mockproducts = [
     dressStyle: "Formal",
     color: "Blue",
     size: ["Small"],
+    description:
+      "olished and professional—this formal blue shirt offers a refined fit with classic appeal for any occasion.",
   },
   {
     id: "e4",
@@ -370,6 +421,8 @@ export const mockproducts = [
     dressStyle: "Gym",
     color: "Yellow",
     size: ["Medium"],
+    description:
+      "Stay cool and flexible in this gym tank—lightweight, breathable, and built to power every workout.",
   },
   {
     id: "e5",
@@ -383,6 +436,8 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "Red",
     size: ["Large"],
+    description:
+      "Make a stunning entrance in this red evening dress—elegant, bold, and designed to turn every head.",
   },
   {
     id: "e6",
@@ -396,6 +451,8 @@ export const mockproducts = [
     dressStyle: "Gym",
     color: "Green",
     size: ["X-Large"],
+    description:
+      "Sporty meets stylish in this green tracksuit—perfect for active days or laid-back comfort with a cool edge.",
   },
   {
     id: "e7",
@@ -409,6 +466,8 @@ export const mockproducts = [
     dressStyle: "Casual",
     color: "SkyBlue",
     size: ["XX-Large"],
+    description:
+      "Soft, cozy, and effortlessly cool—this sky blue hoodie adds a fresh pop of color to your casual wardrobe.",
   },
   {
     id: "e8",
@@ -422,6 +481,8 @@ export const mockproducts = [
     dressStyle: "Formal",
     color: "Purple",
     size: ["3X-Large"],
+    description:
+      "Warm up in style with this purple sweater—soft knit, rich color, and perfect for layering on chilly days",
   },
   {
     id: "e9",
@@ -435,6 +496,8 @@ export const mockproducts = [
     dressStyle: "Casual",
     color: "pink",
     size: ["4X-Large"],
+    description:
+      "Classic meets casual in this pink polo shirt—smart, soft, and perfect for a fresh, polished look",
   },
   {
     id: "e10",
@@ -448,10 +511,10 @@ export const mockproducts = [
     dressStyle: "Party",
     color: "Orange",
     size: ["Small"],
+    description:
+      "Bold and confident—this orange bomber jacket adds a pop of color and cool to your outerwear game.",
   },
 ];
- 
+
 export const mockData = mockproducts;
 export default mockData;
- 
- 

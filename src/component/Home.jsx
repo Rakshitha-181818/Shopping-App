@@ -7,109 +7,105 @@ import { Box, Typography, Link } from '@mui/material';
 import ProductSection from './ProductSection';
 import TestimonialSlider from './TestimonialSlider';
 
+import { Button } from '@mui/material';
+import modelImage from '../assets/model.png';
+import bigStar from '../assets/bigstar.png';
+import smallStar from '../assets/smallstar.png';
+import BrandsBadge from './BrandsBadge';
+import HeroSection from './HeroSection';
+import DressStyleSection from './DressStyleSection';
+
+
 const theme = createTheme({
-  typography: {
-    fontFamily: 'Inter, Arial, sans-serif',
-  },
-  palette: {
-    primary: { main: '#000000' },
-    secondary: { main: '#6C7275' },
-    background: {
-      default: '#F8F8F8',
-      paper: '#FFFFFF',
+    typography: {
+        fontFamily: 'Inter, Arial, sans-serif',
     },
-    text: {
-      primary: '#1A1A1A',
-      secondary: '#6C7275',
-    },
-  },
-  components: {
-    MuiButton: {
-      styleOverrides: {
-        root: {
-          borderRadius: '8px',
-          textTransform: 'none',
+    palette: {
+        primary: { main: '#000000' },
+        secondary: { main: '#6C7275' },
+        background: {
+            default: '#F8F8F8',
+            paper: '#FFFFFF',
         },
-      },
-    },
-    MuiCard: {
-      styleOverrides: {
-        root: {
-          borderRadius: '12px',
+        text: {
+            primary: '#1A1A1A',
+            secondary: '#6C7275',
         },
-      },
     },
-    MuiLink: {
-      styleOverrides: {
-        root: {
-          fontSize: '0.9rem',
+    components: {
+        MuiButton: {
+            styleOverrides: {
+                root: {
+                    borderRadius: '8px',
+                    textTransform: 'none',
+                },
+            },
         },
-      },
+        MuiCard: {
+            styleOverrides: {
+                root: {
+                    borderRadius: '12px',
+                },
+            },
+        },
+        MuiLink: {
+            styleOverrides: {
+                root: {
+                    fontSize: '0.9rem',
+                },
+            },
+        },
     },
-  },
 });
 
 const Homepage = () => {
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
-  const handleProductsClick = (product) => {
-    navigate('/product-detail', { state: { product } });
-  };
+    const handleProductsClick = (product) => {
+        navigate('/product-detail', { state: { product } });
+    };
 
-  return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <Box
-        sx={{
-          minHeight: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-          bgcolor: 'background.default',
-        }}
-      >
-        {/* Announcement Bar */}
-        <Box
-          sx={{
-            bgcolor: 'black',
-            color: 'white',
-            py: 1,
-            textAlign: 'center',
-            fontSize: { xs: '0.75rem', sm: '0.875rem' },
-          }}
-        >
-          <Typography variant="body2" sx={{ fontSize: 'inherit' }}>
-            Sign up and GET 20% OFF for your first order.{' '}
-            <Link href="#" color="inherit" underline="always">
-              Sign Up Now
-            </Link>
-          </Typography>
-        </Box>
+    return (
+        <ThemeProvider theme={theme}>
+            <CssBaseline />
+            <Box
+                sx={{
+                    minHeight: '100vh',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    bgcolor: 'background.default',
+                }}
+            >
+                {/* Announcement Bar */}
+               <HeroSection/>
+                <BrandsBadge/>
 
-        {/* Main Content */}
-        <Box
-          component="main"
-          sx={{
-            flexGrow: 1,
-            width: '100%',
-            px: { xs: 2, sm: 3, md: 6 },
-            py: { xs: 3, sm: 4, md: 6 },
-          }}
-        >
-          <ProductSection
-            title="NEW ARRIVALS"
-            categoryFilter="New Arrivals"
-            onProductClick={handleProductsClick}
-          />
-          <ProductSection
-            title="TOP SELLING"
-            categoryFilter="Top Selling"
-            onProductClick={handleProductsClick}
-          />
-          <TestimonialSlider />
-        </Box>
-      </Box>
-    </ThemeProvider>
-  );
+                {/* Main Content */}
+                <Box
+                    component="main"
+                    sx={{
+                        flexGrow: 1,
+                        width: '100%',
+                        px: { xs: 2, sm: 3, md: 6 },
+                        py: { xs: 3, sm: 4, md: 6 },
+                    }}
+                >
+                    <ProductSection
+                        title="NEW ARRIVALS"
+                        categoryFilter="New Arrivals"
+                        onProductClick={handleProductsClick}
+                    />
+                    <ProductSection
+                        title="TOP SELLING"
+                        categoryFilter="Top Selling"
+                        onProductClick={handleProductsClick}
+                    />
+                    <DressStyleSection/>
+                    <TestimonialSlider />
+                </Box>
+            </Box>
+        </ThemeProvider>
+    );
 };
 
 export default Homepage;
