@@ -1,20 +1,35 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Typography, Grid, Button } from '@mui/material';
-import mockProducts from '../data/mockData.jsx';
+// import mockProducts from '../data/mockData.jsx';
 import ProductCard from './ProductCard.jsx';
+import axios from 'axios';
 
 const ProductSection = ({ title, categoryFilter, onProductClick }) => {
   const initialDisplayCount = 4;
-
-  const allProductsInCategory = mockProducts.filter(
-    (product) => product.category === categoryFilter
-  );
+  const [products, setProducts] = useState([]);
+  // const allProductsInCategory = mockProducts.filter(
+  //   (product) => product.category === categoryFilter
+  // );
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/api/products");
+        const filtered = res.data.filter(
+          (product) => product.category === categoryFilter
+        );
+        setProducts(filtered);
+      } catch (err) {
+        console.error("Error fetching products:", err);
+      }
+    };
+    fetchProducts();
+  }, [categoryFilter]);
 
   const [displayAll, setDisplayAll] = useState(false);
 
   const productsToDisplay = displayAll
-    ? allProductsInCategory
-    : allProductsInCategory.slice(0, initialDisplayCount);
+    ? products
+    : products.slice(0, initialDisplayCount);
 
   const handleViewAllClick = () => {
     setDisplayAll(true);
@@ -51,7 +66,7 @@ const ProductSection = ({ title, categoryFilter, onProductClick }) => {
       >
         <Grid container spacing={{ xs: 2, sm: 3 }} justifyContent="center">
           {productsToDisplay.map((product) => (
-            <Grid item key={product.id} xs={12} sm={6} md={4} lg={3}>
+            <Grid item key={product._id} xs={12} sm={6} md={4} lg={3}>
               <ProductCard product={product} onClick={() => onProductClick(product)} />
             </Grid>
           ))}
@@ -63,7 +78,7 @@ const ProductSection = ({ title, categoryFilter, onProductClick }) => {
         <Button
           variant="outlined"
           onClick={handleViewAllClick}
-          disabled={allProductsInCategory.length <= initialDisplayCount}
+          disabled={products.length <= initialDisplayCount}
           sx={{
             mt: { xs: 4, sm: 6 },
             px: { xs: 3, sm: 4 },

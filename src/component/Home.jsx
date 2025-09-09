@@ -61,10 +61,9 @@ const theme = createTheme({
 const Homepage = () => {
     const navigate = useNavigate();
 
-    const handleProductsClick = (product) => {
-        navigate('/product-detail', { state: { product } });
-    };
-
+   const handleProductsClick = (product) => {
+  navigate(`/product-detail/${product._id}`, { state: { product } });
+};
     return (
         <ThemeProvider theme={theme}>
             <CssBaseline />

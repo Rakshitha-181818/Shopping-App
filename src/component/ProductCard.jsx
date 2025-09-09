@@ -15,7 +15,7 @@ const ProductCard = ({ product, imageFit = "cover", onClick }) => {
 
   return (
     <Card
-      onClick={onClick}
+        onClick={ onClick}
       sx={{
         width: "100%",
         maxWidth: { xs: 300, sm: 320, md: 345 },

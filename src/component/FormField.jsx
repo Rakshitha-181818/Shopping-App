@@ -8,8 +8,9 @@ const FormField = forwardRef((_, ref) => {
     address1: "",
     address2: "",
     city: "",
-    phoneNo: "",
     pincode: "",
+    phoneNo: "",
+    
   });
 
   const [validationError, setValidationError] = useState({});
@@ -24,6 +25,9 @@ const FormField = forwardRef((_, ref) => {
         setValidationError({});
         return true;
       }
+    },
+       getFormData: () => {
+      return formData;   // ✅ Now parent can call formRef.current.getFormData()
     }
   }));
 

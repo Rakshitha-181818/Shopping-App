@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import Detailsalsolikecards from "./Detailsalsolikecards";
 import Reviewcard from "./Reviewcard";
 import TuneTwoToneIcon from "@mui/icons-material/TuneTwoTone";
@@ -15,21 +15,24 @@ import {
   Typography,
 } from "@mui/material";
 import { brown, indigo, teal } from "@mui/material/colors";
-import img1 from "../assets/Frame 32.png";
-import img33 from "../assets/Frame 33.png";
-import img34 from "../assets/Frame 34.png";
-import img38 from "../assets/Frame 38.png";
-import img35 from "../assets/Frame 35.png";
-import { useLocation, useNavigate } from "react-router-dom";
+// import img1 from "../assets/Frame 32.png";
+// import img33 from "../assets/Frame 33.png";
+// import img34 from "../assets/Frame 34.png";
+// import img38 from "../assets/Frame 38.png";
+// import img35 from "../assets/Frame 35.png";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import ProductSection from "./ProductSection";
+import axios from "axios";
 
 function Detaisofproduct() {
-  const location = useLocation();
-  const product = location.state?.product;
+  // const location = useLocation();
+  // const product = location.state?.product;
 
   const navigate = useNavigate();
   const { addToCart } = useContext(CartContext);
+  const {id} = useParams();
 
+  const [product,setProduct] = useState(null);
   const [quantity, setQuantity] = useState(1);
   // console.log(quantity);
 
@@ -38,6 +41,19 @@ function Detaisofproduct() {
 
   const [size, setSize] = useState("");
   // console.log(size);
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        const res = await axios.get(`http://localhost:5000/api/products/${id}`);
+        setProduct(res.data);
+      } catch (err) {
+        console.error(err);
+        alert("Product not found");
+      }
+    };
+    fetchProduct();
+  }, [id]);
 
   if (!product) return <p>No product selected</p>;
 
@@ -48,7 +64,7 @@ function Detaisofproduct() {
   };
 
   const handleProductsClick = (product) => {
-    navigate("/product-detail", { state: { product } });
+      navigate(`/product-detail/${product._id}`);
   };
 
   return (
@@ -236,7 +252,11 @@ function Detaisofproduct() {
                       return;
                     }
                     const productToAdd = {
-                      ...product,
+                      productId: product._id,
+                      name: product.name,
+                      price: product.price,
+                      color: product.color,
+                      image: product.image,
                       size,
                       quantity,
                     };

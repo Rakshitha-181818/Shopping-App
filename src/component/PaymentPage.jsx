@@ -10,43 +10,83 @@ import {
   TextField,
   Button,
 } from '@mui/material';
-
-const PaymentPage = ({ onSuccess }) => {
+ import axios from 'axios';
+const PaymentPage = ({billingData,items,total, onSuccess }) => {
   const [selectedMethod, setSelectedMethod] = useState('');
   const [upiId, setUpiId] = useState('');
   const [cardDetails, setCardDetails] = useState({ number: '', expiry: '', cvv: '' });
   const [pin, setPin] = useState('');
   const [processing, setProcessing] = useState(false);
-  const [orderPlaced, setOrderPlaced] = useState(false);
+ 
+  // const [orderPlaced, setOrderPlaced] = useState(false);
 
-  const handleContinue = () => {
-    setProcessing(true);
-    setTimeout(() => {
-      setProcessing(false);
-      setOrderPlaced(true);
-      onSuccess();
-    }, 1000);
-  };
+  // const handleContinue = () => {
+  //   setProcessing(true);
+  //   setTimeout(() => {
+  //     setProcessing(false);
+  //     setOrderPlaced(true);
+  //     onSuccess();
+  //   }, 1000);
+  // };
 
-  if (orderPlaced) {
-    return (
-      <Box display="flex" justifyContent="center" alignItems="center" height="70vh">
-        <Card sx={{ p: 4, backgroundColor: '#e9f6ec', borderRadius: 2, boxShadow: 3 }}>
-          <Box display="flex" alignItems="center" gap={1}>
-            <Box
-              component="span"
-              sx={{ width: 24, height: 24, backgroundColor: 'green', borderRadius: '4px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-            >
-              ✅
-            </Box>
-            <Typography variant="h6" color="green" fontWeight="bold">
-              Order Confirmed!
-            </Typography>
-          </Box>
-        </Card>
-      </Box>
-    );
+const handleContinue = async () => {
+  if (!selectedMethod) {
+    alert("Please select a payment method");
+    return;
   }
+
+  setProcessing(true);
+
+  try {
+    const res = await fetch("http://localhost:5000/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        billingDetails: billingData,
+        paymentMethod: selectedMethod,
+        cartItems: items.map((item) => ({
+          productId: item._id,   // from DB
+          quantity: item.quantity,
+        })),
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`Payment failed: ${errText}`);
+    }
+
+    const data = await res.json();
+    console.log("Order saved:", data);
+
+    onSuccess(); // move to confirmation step
+  } catch (err) {
+    console.error("Payment error:", err);
+    alert(`Payment failed: ${err.message}`);
+  } finally {
+    setProcessing(false);
+  }
+};
+
+
+    // return (
+    //   <Box display="flex" justifyContent="center" alignItems="center" height="70vh">
+    //     <Card sx={{ p: 4, backgroundColor: '#e9f6ec', borderRadius: 2, boxShadow: 3 }}>
+    //       <Box display="flex" alignItems="center" gap={1}>
+    //         <Box
+    //           component="span"
+    //           sx={{ width: 24, height: 24, backgroundColor: 'green', borderRadius: '4px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+    //         >
+    //           ✅
+    //         </Box>
+    //         <Typography variant="h6" color="green" fontWeight="bold">
+    //           Order Confirmed!
+    //         </Typography>
+    //       </Box>
+    //     </Card>
+    //   </Box>
+    // );
+  
 
   return (
     <Box>

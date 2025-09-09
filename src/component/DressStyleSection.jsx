@@ -23,11 +23,16 @@ const DressStyleSection = () => {
     { name: "Gym", image: gymImg },
   ];
 
+  // const handleStyleClick = (styleName) => {
+  //   const targetUrl = `/products?dressStyle=${encodeURIComponent(styleName)}`;
+  //   console.log("Navigating to:", targetUrl); // 👈 add this
+  //   navigate(targetUrl);
+  // };
+
   const handleStyleClick = (styleName) => {
-    const targetUrl = `/products?style=${encodeURIComponent(styleName)}`;
-    console.log("Navigating to:", targetUrl); // 👈 add this
-    navigate(targetUrl);
-  };
+  navigate(`/products?dressStyle=${encodeURIComponent(styleName)}`);
+};
+
 
   return (
     <Box

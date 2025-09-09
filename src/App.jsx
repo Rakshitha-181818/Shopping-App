@@ -17,8 +17,10 @@ function App() {
 
         <Routes>
           <Route path="/" element={<Homepage />} />
-          <Route path="/product-detail" element={<Detaisofproduct />} />
           <Route path="/products" element={<ProductListing />} />
+          <Route path="/products/category/:category" element={<ProductListing />} />
+          <Route path="/product-detail/:id" element={<Detaisofproduct />} />
+
           <Route path="/cart" element={<CartPage />} />
         </Routes>
         <Footer />
